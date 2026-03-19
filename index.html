@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Abdul Moiz Finance Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light dark;
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #0ea5e9;
+            --purple: #8b5cf6;
+            --pink: #ec4899;
+            
+            --bg: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-elevated: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            
+            --radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --success: #34d399;
+            --danger: #f87171;
+            --warning: #fbbf24;
+            --info: #38bdf8;
+            --purple: #a78bfa;
+            --pink: #f472b6;
+            
+            --bg: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-elevated: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background-color 0.3s ease, color 0.2s ease;
+        }
+
+        body { 
+            background: var(--bg); 
+            color: var(--text-primary); 
+            padding: 0; 
+            min-height: 100vh; 
+            display: none;
+            line-height: 1.6;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--bg-surface);
+            border: 2px solid var(--border);
+            border-radius: 50px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-primary);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #loginOverlay {  
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;  
+            background: var(--bg); display: flex; align-items: center; justify-content: center;  
+            z-index: 9999;
+        }  
+
+        .login-card {  
+            background: var(--bg-surface); 
+            padding: 40px; 
+            border-radius: var(--radius);  
+            box-shadow: var(--shadow-lg); 
+            width: 90%; 
+            max-width: 400px; 
+            text-align: center;
+            border: 1px solid var(--border);
+        }  
+
+        .login-card h2 { 
+            color: var(--primary); 
+            margin-bottom: 20px; 
+            font-weight: 800; 
+            font-size: 28px;
+        }  
+
+        .login-input {  
+            width: 100%; 
+            padding: 15px; 
+            border: 2px solid var(--border); 
+            border-radius: 12px;  
+            font-size: 16px; 
+            font-weight: 600; 
+            outline: none; 
+            margin-bottom: 20px; 
+            text-align: center;
+            background: var(--bg);
+            color: var(--text-primary);
+        }  
+
+        .login-input:focus { border-color: var(--primary); }  
+
+        .app-container { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            padding-bottom: 100px; 
+            padding-top: 80px;
+        }  
+
+        .header {   
+            background: var(--bg-surface); 
+            padding: 25px; 
+            border-radius: var(--radius);   
+            margin-bottom: 25px; 
+            box-shadow: var(--shadow);
+            border-left: 8px solid var(--primary);
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }  
+
+        .header h1 { 
+            font-size: 24px; 
+            font-weight: 800; 
+            color: var(--primary); 
+        }  
+
+        .header p { 
+            font-size: 13px; 
+            color: var(--text-muted); 
+            font-weight: 600; 
+            margin-top: 4px;
+        }  
+
+        .stats-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+            gap: 15px; 
+            margin-bottom: 25px; 
+        }  
+
+        .stat-card {   
+            background: var(--bg-surface); 
+            padding: 20px; 
+            border-radius: var(--radius);   
+            box-shadow: var(--shadow); 
+            border-bottom: 4px solid transparent;
+        }
+
+        .stat-label { 
+            font-size: 11px; 
+            font-weight: 700; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+            margin-bottom: 5px; 
+        }  
+
+        .stat-value { 
+            font-size: 20px; 
+            font-weight: 800; 
+            color: var(--text-primary);
+        }  
+
+        .stat-cash { border-color: var(--success); }
+        .stat-bank { border-color: var(--info); }
+        .stat-digital { border-color: var(--warning); }
+        .stat-pay { border-color: var(--danger); }
+        .stat-rec { border-color: var(--success); }
+        .stat-goal { border-color: var(--purple); }
+
+        .tabs { 
+            display: flex; 
+            gap: 10px; 
+            margin-bottom: 25px; 
+            overflow-x: auto; 
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {   
+            padding: 14px 24px; 
+            border: none; 
+            border-radius: 30px; 
+            font-weight: 700; 
+            cursor: pointer;   
+            background: var(--bg-surface); 
+            color: var(--text-muted); 
+            white-space: nowrap; 
+            transition: var(--transition); 
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+        }  
+
+        .tab-btn.active { 
+            background: var(--primary); 
+            color: white;
+        }  
+
+        .section { display: none; animation: fadeIn 0.4s ease; }  
+        .section.active { display: block; }  
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }  
+
+        .card {   
+            background: var(--bg-surface); 
+            padding: 25px; 
+            border-radius: var(--radius); 
+            margin-bottom: 25px;   
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }  
+
+        .card-title {   
+            font-size: 16px; 
+            font-weight: 800; 
+            color: var(--primary); 
+            margin-bottom: 20px;   
+            text-transform: uppercase; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;   
+        }  
+
+        .form-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 15px; 
+            margin-bottom: 15px; 
+        }  
+
+        .form-group label { 
+            display: block; 
+            font-size: 11px; 
+            font-weight: 700; 
+            color: var(--text-muted); 
+            margin-bottom: 6px; 
+            text-transform: uppercase; 
+        }  
+
+        .form-control {   
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid var(--border); 
+            border-radius: 12px;   
+            font-size: 14px; 
+            font-weight: 600; 
+            outline: none; 
+            background: var(--bg);
+            color: var(--text-primary);
+        }  
+
+        .form-control:focus { border-color: var(--primary); }
+        textarea.form-control { min-height: 80px; resize: vertical; }  
+
+        .btn {   
+            padding: 12px 24px; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            cursor: pointer;   
+            text-transform: uppercase; 
+            transition: var(--transition); 
+            color: white; 
+            display: inline-flex;   
+            align-items: center; 
+            gap: 8px; 
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
+        .btn-success { background: linear-gradient(135deg, var(--success), #059669); }
+        .btn-danger { background: linear-gradient(135deg, var(--danger), #dc2626); }
+        .btn-warning { background: linear-gradient(135deg, var(--warning), #d97706); }
+        .btn-purple { background: linear-gradient(135deg, var(--purple), #7c3aed); }
+        .btn-pink { background: linear-gradient(135deg, var(--pink), #db2777); }
+
+        .table-container { 
+            background: var(--bg-surface); 
+            border-radius: var(--radius); 
+            overflow: hidden; 
+            box-shadow: var(--shadow); 
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }  
+
+        table { width: 100%; border-collapse: collapse; min-width: 700px; }  
+        th { background: var(--bg-elevated); padding: 15px; font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); text-align: left; border-bottom: 2px solid var(--border); }  
+        td { padding: 15px; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+
+        .summary-header { 
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white; 
+            padding: 15px; 
+            border-radius: 12px; 
+            margin-bottom: 15px; 
+            font-weight: 800; 
+            text-align: center; 
+            text-transform: uppercase;
+        }  
+        .summary-header.green { background: linear-gradient(135deg, var(--success), #059669); }
+        .summary-header.purple { background: linear-gradient(135deg, var(--purple), #7c3aed); }
+
+        .info-box {  
+            background: rgba(14, 165, 233, 0.1); 
+            border: 1px solid rgba(14, 165, 233, 0.3); 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 20px;  
+            color: var(--info); 
+            font-size: 13px; 
+            font-weight: 600;
+        }  
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            border: none;
+            color: var(--danger);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        .delete-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: scale(1.1);
+        }
+
+        .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }  
+        .note-card { background: var(--bg-surface); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); border-top: 5px solid var(--pink); position: relative; border: 1px solid var(--border); }  
+        .note-card.completed { opacity: 0.7; border-top-color: var(--success); }  
+        .note-card.completed .note-text { text-decoration: line-through; color: var(--text-muted); }
+        .note-date { display: inline-flex; align-items: center; gap: 5px; background: rgba(236, 72, 153, 0.1); color: var(--pink); padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 12px; }  
+        .note-text { font-size: 15px; line-height: 1.6; color: var(--text-secondary); white-space: pre-wrap; }  
+        .note-actions { display: flex; gap: 10px; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); }  
+        .btn-small { padding: 6px 12px; font-size: 11px; border-radius: 6px; border: none; cursor: pointer; font-weight: 700; }  
+        .btn-edit { background: rgba(14, 165, 233, 0.2); color: var(--info); }
+        .btn-delete { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .btn-check { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .note-checkbox { position: absolute; top: 15px; right: 15px; width: 24px; height: 24px; cursor: pointer; }  
+        .empty-notes { text-align: center; padding: 60px 20px; color: var(--text-muted); font-weight: 600; }
+
+        .goal-card { background: var(--bg-surface); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); border: 1px solid var(--border); border-left: 5px solid var(--primary); }
+        .goal-card.completed { border-left-color: var(--success); opacity: 0.9; }
+        .progress-bar-bg { background: var(--bg-elevated); height: 12px; border-radius: 20px; overflow: hidden; margin: 15px 0; }
+        .progress-bar-fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--primary), var(--purple)); transition: width 0.6s ease; }
+
+        .duration-options { display: flex; gap: 10px; margin: 15px 0; }
+        .duration-option { flex: 1; padding: 15px; border: 2px solid var(--border); border-radius: 12px; text-align: center; cursor: pointer; background: var(--bg); }
+        .duration-option.selected { border-color: var(--success); background: rgba(16, 185, 129, 0.1); }
+
+        @media (max-width: 768px) {
+            .app-container { padding: 10px; padding-top: 70px; }
+            .header h1 { font-size: 18px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media print { .tabs, .btn, .no-print, .theme-toggle { display: none !important; } }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle no-print" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+        <span id="themeText">Dark</span>
+    </button>
+
+    <div id="loginOverlay">  
+        <div class="login-card">  
+            <h2>🔒 Finance Pro</h2>  
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-weight: 600;">Enter your password to access</p>  
+            <input type="password" id="passInput" class="login-input" placeholder="••••••••">  
+            <button onclick="verifyPassword()" class="btn btn-primary" style="width: 100%; padding: 15px;">Unlock App</button>  
+            <p id="loginError" style="color: var(--danger); margin-top: 15px; font-size: 13px; font-weight: 700; display: none;">❌ Incorrect Password!</p>  
+        </div>  
+    </div>
+
+    <div class="app-container">  
+        <header class="header">  
+            <div>  
+                <h1>Abdul Moiz Finance Pro</h1>  
+                <p>Perfect Finance Tracking</p>  
+            </div>  
+            <div class="no-print">  
+                <button onclick="exportData()" class="btn btn-success" style="padding: 8px 15px; font-size: 11px;">💾 Backup</button>  
+            </div>  
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-grid">  
+            <div class="stat-card stat-cash">  
+                <div class="stat-label">💵 Pocket Cash</div>  
+                <div class="stat-value" id="dashCash">₹0.00</div>  
+            </div>  
+            <div class="stat-card stat-bank">  
+                <div class="stat-label">🏦 Bank Balance</div>  
+                <div class="stat-value" id="dashBank">₹0.00</div>  
+            </div>  
+            <div class="stat-card stat-digital">  
+                <div class="stat-label">📱 Digital Wallet</div>  
+                <div class="stat-value" id="dashDigital">₹0.00</div>  
+            </div>  
+            <div class="stat-card stat-pay">  
+                <div class="stat-label">📥 Loan Liya</div>  
+                <div class="stat-value" id="dashPayable">₹0.00</div>  
+            </div>  
+            <div class="stat-card stat-rec">  
+                <div class="stat-label">📤 Loan Diya</div>  
+                <div class="stat-value" id="dashReceivable">₹0.00</div>  
+            </div>
+            <div class="stat-card stat-goal">
+                <div class="stat-label">🎯 Goals</div>  
+                <div class="stat-value" id="dashGoals">0/0</div>
+            </div>
+        </div>  
+
+        <div class="tabs no-print">  
+            <button class="tab-btn active" onclick="showSection('income')">💰 Income</button>  
+            <button class="tab-btn" onclick="showSection('expense')">💸 Expense</button>  
+            <button class="tab-btn" onclick="showSection('goals')">🎯 Goals</button>
+            <button class="tab-btn" onclick="showSection('loans')">🤝 Loans</button>  
+            <button class="tab-btn" onclick="showSection('notes')">📝 Notes</button>  
+            <button class="tab-btn" onclick="showSection('transfer')">🔄 Transfer</button>  
+            <button class="tab-btn" onclick="showSection('reports')">📊 Reports</button>  
+            <button class="tab-btn" onclick="showSection('settings')">⚙️ Settings</button>  
+        </div>
+
+        <!-- INCOME -->
+        <div id="income" class="section active">  
+            <div class="card no-print">  
+                <h3 class="card-title">💰 Add Income</h3>  
+                <div class="form-grid">  
+                    <div class="form-group"><label>Date</label><input type="date" id="incDate" class="form-control"></div>  
+                    <div class="form-group"><label>Amount</label><input type="number" id="incAmount" class="form-control" placeholder="0.00"></div>  
+                    <div class="form-group"><label>Source</label><input type="text" id="incSource" class="form-control" placeholder="Salary, Business, etc."></div>  
+                    <div class="form-group"><label>Wallet</label>
+                        <select id="incMode" class="form-control">
+                            <option value="Cash">💵 Cash</option>
+                            <option value="Bank">🏦 Bank</option>
+                            <option value="Digital">📱 Digital</option>
+                        </select>
+                    </div>  
+                </div>  
+                <button onclick="addTransaction('income')" class="btn btn-success" style="width: 100%;">💰 Save Income</button>  
+            </div>  
+            <div class="table-container">  
+                <table>  
+                    <thead><tr><th>Date</th><th>Source</th><th>Wallet</th><th>Amount</th><th class="no-print">Action</th></tr></thead>  
+                    <tbody id="incomeList"></tbody>  
+                </table>  
+            </div>  
+        </div>  
+
+        <!-- EXPENSE -->
+        <div id="expense" class="section">  
+            <div class="card no-print">  
+                <h3 class="card-title">💸 Add Expense</h3>  
+                <div class="form-grid">  
+                    <div class="form-group"><label>Date</label><input type="date" id="expDate" class="form-control"></div>  
+                    <div class="form-group"><label>Amount</label><input type="number" id="expAmount" class="form-control" placeholder="0.00"></div>  
+                    <div class="form-group"><label>Paid To</label><input type="text" id="expTo" class="form-control" placeholder="Shop, Bill, etc."></div>  
+                    <div class="form-group"><label>Category</label>  
+                        <select id="expCat" class="form-control">  
+                            <option value="Food">🍔 Food</option>  
+                            <option value="Transport">🚗 Transport</option>  
+                            <option value="Rent/Bills">🏠 Rent/Bills</option>  
+                            <option value="Personal">👤 Personal</option>  
+                            <option value="Other">📦 Other</option>  
+                        </select>  
+                    </div>  
+                    <div class="form-group"><label>Wallet</label>
+                        <select id="expMode" class="form-control">
+                            <option value="Cash">💵 Cash</option>
+                            <option value="Bank">🏦 Bank</option>
+                            <option value="Digital">📱 Digital</option>
+                        </select>
+                    </div>  
+                </div>  
+                <button onclick="addTransaction('expense')" class="btn btn-danger" style="width: 100%;">💸 Save Expense</button>  
+            </div>  
+            <div class="table-container">  
+                <table>  
+                    <thead><tr><th>Date</th><th>Paid To</th><th>Category</th><th>Wallet</th><th>Amount</th><th class="no-print">Action</th></tr></thead>  
+                    <tbody id="expenseList"></tbody>  
+                </table>  
+            </div>  
+        </div>  
+
+        <!-- GOALS -->
+        <div id="goals" class="section">
+            <div class="card no-print">
+                <h3 class="card-title" style="color: var(--purple);">🎯 Create Savings Goal</h3>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Goal Name</label>
+                        <input type="text" id="goalName" class="form-control" placeholder="e.g., New Bike">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Amount (₹)</label>
+                        <input type="number" id="goalTarget" class="form-control" placeholder="50000">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration</label>
+                        <div class="duration-options">
+                            <div class="duration-option" onclick="selectDuration(this, 3)">3 Months</div>
+                            <div class="duration-option selected" onclick="selectDuration(this, 6)">6 Months</div>
+                            <div class="duration-option" onclick="selectDuration(this, 12)">12 Months</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" id="goalDate" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    💡 <strong>Manual Control:</strong> Auto deduction nahi hoga. Sirf reminder ayega.
+                </div>
+
+                <button onclick="addGoal()" class="btn btn-purple" style="width: 100%;">🎯 Create Goal</button>
+            </div>
+
+            <div id="goalsList"></div>
+        </div>
+
+        <!-- LOANS -->
+        <div id="loans" class="section">  
+            <div class="card no-print">  
+                <h3 class="card-title" style="color: var(--warning);">New Loan Entry</h3>  
+                <div class="info-box">
+                    <strong>Samajh Lo:</strong><br>
+                    📥 <strong>Loan Liya:</strong> Paisa aaya (Income mein count hoga)<br>
+                    📤 <strong>Loan Diya:</strong> Paisa gaya (Expense mein count hoga)
+                </div>
+                <div class="form-grid">  
+                    <div class="form-group">  
+                        <label>Loan Type</label>  
+                        <select id="lType" class="form-control">  
+                            <option value="Taken">📥 Maine LIYA (Paisa Aaya)</option>  
+                            <option value="Given">📤 Maine DIYA (Paisa Gaya)</option>  
+                        </select>  
+                    </div>  
+                    <div class="form-group"><label>Person Name</label><input type="text" id="lPerson" class="form-control" placeholder="Name"></div>  
+                    <div class="form-group"><label>Amount</label><input type="number" id="lAmount" class="form-control" placeholder="0.00"></div>  
+                    <div class="form-group"><label>Wallet</label>
+                        <select id="lMode" class="form-control">
+                            <option value="Cash">💵 Cash</option>
+                            <option value="Bank">🏦 Bank</option>
+                            <option value="Digital">📱 Digital</option>
+                        </select>
+                    </div>  
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Note (Optional)</label>
+                    <input type="text" id="lNote" class="form-control" placeholder="Kyun liya/diya?">
+                </div>  
+                <button onclick="addLoan()" class="btn btn-warning" style="width: 100%; margin-top: 15px;">📋 Add Loan Record</button>  
+            </div>  
+
+            <div class="card">  
+                <h3 class="card-title" style="color: var(--danger);">📥 Loan Liya (Dena Baqi)</h3>  
+                <div id="takenLoansList"></div>  
+            </div>  
+
+            <div class="card" style="margin-top: 20px;">  
+                <h3 class="card-title" style="color: var(--success);">📤 Loan Diya (Lena Baqi)</h3>  
+                <div id="givenLoansList"></div>  
+            </div>  
+        </div>  
+
+        <!-- NOTES -->
+        <div id="notes" class="section">
+            <div class="card no-print">
+                <h3 class="card-title" style="color: var(--pink);">📝 Quick Notes</h3>
+                <div class="info-box" style="background: rgba(236, 72, 153, 0.1); border-color: rgba(236, 72, 153, 0.3); color: var(--pink);">
+                    Yahan kuch bhi likh lo! Manual notes - kisi se link nahi.
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>📅 Date</label>
+                        <input type="date" id="noteDate" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>📝 Note</label>
+                    <textarea id="noteText" class="form-control" rows="4" placeholder="Yahan kuch bhi likho..."></textarea>
+                </div>
+                
+                <button onclick="addNote()" class="btn btn-pink" style="width: 100%; margin-top: 15px;">➕ Add Note</button>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title" style="color: var(--pink);">📋 My Notes</h3>
+                <div id="notesList" class="notes-grid">
+                    <div class="empty-notes">📝 Koi note nahi</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRANSFER -->
+        <div id="transfer" class="section">  
+            <div class="card no-print">  
+                <h3 class="card-title">🔄 Transfer Money</h3>  
+                <div class="info-box">💡 Transfer = Paisa ek jagah se doosri jagah. Income/Expense nahi banta.</div>  
+                <div class="form-grid">  
+                    <div class="form-group"><label>Amount</label><input type="number" id="transAmount" class="form-control" placeholder="0.00"></div>  
+                    <div class="form-group"><label>Date</label><input type="date" id="transDate" class="form-control"></div>  
+                    <div class="form-group"><label>From</label>
+                        <select id="transFrom" class="form-control">
+                            <option value="Cash">💵 Cash</option>
+                            <option value="Bank">🏦 Bank</option>
+                            <option value="Digital">📱 Digital</option>
+                        </select>
+                    </div>  
+                    <div class="form-group"><label>To</label>
+                        <select id="transTo" class="form-control">
+                            <option value="Bank">🏦 Bank</option>
+                            <option value="Cash">💵 Cash</option>
+                            <option value="Digital">📱 Digital</option>
+                        </select>
+                    </div>  
+                </div>  
+                <button onclick="addTransfer()" class="btn btn-primary" style="width: 100%; margin-top: 15px;">🔄 Confirm Transfer</button>  
+            </div>  
+        </div>  
+
+        <!-- REPORTS -->
+        <div id="reports" class="section">  
+            <div class="card">  
+                <div class="summary-header green">💚 Mere Paise (Actual)</div>  
+                <div class="stats-grid" id="actualStats"></div>  
+                <div style="margin-top: 20px;">  
+                    <div class="form-grid no-print">  
+                        <div class="form-group"><label>Select Month</label><input type="month" id="actualMonth" class="form-control" onchange="generateActualReport()"></div>  
+                    </div>  
+                    <div id="actualMonthlyReport"></div>  
+                </div>  
+            </div>  
+
+            <div class="card" style="margin-top: 30px;">  
+                <div class="summary-header purple">💜 Poora Hisaab (Complete)</div>  
+                <div class="stats-grid" id="completeStats"></div>  
+                <div style="margin-top: 20px;">  
+                    <div class="form-grid no-print">  
+                        <div class="form-group"><label>Select Month</label><input type="month" id="completeMonth" class="form-control" onchange="generateCompleteReport()"></div>  
+                    </div>  
+                    <div id="completeMonthlyReport"></div>  
+                </div>  
+            </div>
+        </div>  
+
+        <!-- SETTINGS -->
+        <div id="settings" class="section">  
+            <div class="card">
+                <h3 class="card-title" style="color: var(--purple);">🔐 Change Password</h3>
+                <div class="form-group"><label>Current</label><input type="password" id="currentPass" class="form-control"></div>
+                <div class="form-group" style="margin-top: 10px;"><label>New</label><input type="password" id="newPass" class="form-control"></div>
+                <div class="form-group" style="margin-top: 10px;"><label>Confirm</label><input type="password" id="confirmPass" class="form-control"></div>
+                <button onclick="changePassword()" class="btn btn-purple" style="width: 100%; margin-top: 15px;">🔐 Change Password</button>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">  
+                <h3 class="card-title">💾 Backup</h3>  
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <button onclick="exportData()" class="btn btn-success">💾 Export</button>  
+                    <input type="file" id="importFile" style="display:none" onchange="importData(event)" accept=".json">  
+                    <button onclick="document.getElementById('importFile').click()" class="btn btn-primary">📂 Import</button>  
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <h3 class="card-title">🎨 Theme</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                    <button onclick="setTheme('light')" class="btn btn-secondary">☀️ Light</button>
+                    <button onclick="setTheme('dark')" class="btn btn-secondary">🌙 Dark</button>
+                    <button onclick="setTheme('system')" class="btn btn-secondary">💻 Auto</button>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px; border: 2px solid var(--danger);">
+                <h3 class="card-title" style="color: var(--danger);">⚠️ Danger Zone</h3>
+                <button onclick="clearAllData()" class="btn btn-danger" style="width: 100%; margin-bottom: 10px;">🗑️ Clear All Data</button>
+                <button onclick="resetData()" class="btn btn-warning" style="width: 100%;">🔄 Factory Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // NAYI KEY - Purani corrupted data se bachne ke liye
+        let currentPassword = 'moiz125';
+        const DB_KEY = 'moiz_finance_pro_v9_clean';
+        let selectedDuration = 6;
+        
+        let db = JSON.parse(localStorage.getItem(DB_KEY)) || {   
+            transactions: [],        
+            loanTransactions: [],      
+            loans: { taken: [], given: [] },   
+            goals: [],
+            notes: [],
+            settings: { password: 'moiz125' }
+        };
+
+        if (db.settings && db.settings.password) currentPassword = db.settings.password;
+
+        function verifyPassword() {  
+            if(document.getElementById('passInput').value === currentPassword) {  
+                document.getElementById('loginOverlay').style.display = 'none';  
+                document.body.style.overflow = 'auto';
+                initTheme();
+                init();  
+            } else {  
+                document.getElementById('loginError').style.display = 'block';  
+                setTimeout(() => document.getElementById('loginError').style.display = 'none', 2000);  
+            }  
+        }
+
+        function init() {  
+            const today = new Date().toISOString().split('T')[0];  
+            document.getElementById('incDate').value = today;  
+            document.getElementById('expDate').value = today;  
+            document.getElementById('transDate').value = today;
+            document.getElementById('goalDate').value = today;
+            document.getElementById('noteDate').value = today;
+            document.getElementById('actualMonth').value = today.substring(0,7);  
+            document.getElementById('completeMonth').value = today.substring(0,7);  
+            updateUI();
+        }
+
+        // Theme functions
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeUI(newTheme);
+        }
+
+        function setTheme(theme) {
+            if (theme === 'system') {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+                localStorage.setItem('theme', 'system');
+            } else {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('theme', theme);
+            }
+            updateThemeUI(theme === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme);
+        }
+
+        function initTheme() {
+            const saved = localStorage.getItem('theme') || 'system';
+            setTheme(saved);
+        }
+
+        function updateThemeUI(theme) {
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+            if (icon && text) {
+                icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+                text.textContent = theme === 'dark' ? 'Light' : 'Dark';
+            }
+        }
+
+        function getBalance(wallet) {  
+            let bal = 0;  
+            db.transactions.forEach(t => {  
+                if(t.type === 'income' && t.mode === wallet) bal += t.amount;  
+                else if(t.type === 'expense' && t.mode === wallet) bal -= t.amount;  
+                else if(t.type === 'transfer') {  
+                    if(t.from === wallet) bal -= t.amount;  
+                    if(t.to === wallet) bal += t.amount;  
+                }  
+            });  
+            db.loanTransactions.forEach(t => {  
+                if(t.type === 'loan_taken' && t.mode === wallet) bal += t.amount;  
+                else if(t.type === 'loan_given' && t.mode === wallet) bal -= t.amount;  
+                else if(t.type === 'loan_repay' && t.mode === wallet) bal -= t.amount;  
+                else if(t.type === 'loan_recover' && t.mode === wallet) bal += t.amount;  
+            });  
+            return bal;  
+        }
+
+        function showSection(id) {  
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));  
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));  
+            document.getElementById(id).classList.add('active');  
+            event.target.classList.add('active');
+        }
+
+        function addTransaction(type) {  
+            const date = document.getElementById(type === 'income' ? 'incDate' : 'expDate').value;  
+            const amount = parseFloat(document.getElementById(type === 'income' ? 'incAmount' : 'expAmount').value) || 0;  
+            const label = document.getElementById(type === 'income' ? 'incSource' : 'expTo').value.trim();  
+            const mode = document.getElementById(type === 'income' ? 'incMode' : 'expMode').value;  
+            const cat = type === 'income' ? 'Income' : document.getElementById('expCat').value;  
+
+            if(!date || amount <= 0 || !label) return alert('Please fill all fields!');  
+            if(type === 'expense' && amount > getBalance(mode)) return alert('Insufficient balance!');  
+
+            const newTrans = { 
+                id: Date.now() + Math.random(), // Unique ID guarantee
+                type, 
+                date, 
+                amount, 
+                label, 
+                cat, 
+                mode 
+            };
+            
+            db.transactions.push(newTrans);  
+            saveDB();  
+            updateUI();  
+            
+            document.getElementById(type === 'income' ? 'incAmount' : 'expAmount').value = '';  
+            document.getElementById(type === 'income' ? 'incSource' : 'expTo').value = '';  
+            alert(type === 'income' ? '✅ Income saved!' : '✅ Expense saved!');  
+        }
+
+        // FIXED DELETE FUNCTION
+        function deleteTransaction(id) {
+            console.log('Deleting transaction:', id);
+            if(!confirm('Are you sure you want to delete this entry?')) return;
+            
+            const initialLength = db.transactions.length;
+            db.transactions = db.transactions.filter(t => t.id !== id);
+            
+            if(db.transactions.length < initialLength) {
+                saveDB();
+                updateUI();
+                alert('✅ Deleted successfully!');
+            } else {
+                alert('❌ Error: Could not find entry');
+            }
+        }
+
+        function addTransfer() {  
+            const amount = parseFloat(document.getElementById('transAmount').value) || 0;  
+            const date = document.getElementById('transDate').value;  
+            const from = document.getElementById('transFrom').value;  
+            const to = document.getElementById('transTo').value;  
+
+            if(amount <= 0 || from === to) return alert('Invalid transfer!');  
+            if(amount > getBalance(from)) return alert('Insufficient balance!');  
+
+            db.transactions.push({ 
+                id: Date.now() + Math.random(), 
+                type: 'transfer', 
+                date, 
+                amount, 
+                from, 
+                to, 
+                label: `Transfer ${from}→${to}`, 
+                mode: from 
+            });  
+            saveDB();  
+            updateUI();  
+            document.getElementById('transAmount').value = '';  
+            alert('✅ Transferred!');  
+        }
+
+        function addLoan() {  
+            const type = document.getElementById('lType').value;  
+            const person = document.getElementById('lPerson').value.trim();  
+            const amount = parseFloat(document.getElementById('lAmount').value) || 0;  
+            const wallet = document.getElementById('lMode').value;  
+            const note = document.getElementById('lNote').value.trim();  
+
+            if(!person || amount <= 0) return alert('Name aur amount dalain!');  
+            if(type === 'Given' && amount > getBalance(wallet)) return alert('Balance nahi hai!');  
+
+            const loanId = Date.now() + Math.random();  
+            const loanObj = { 
+                id: loanId, 
+                person, 
+                total: amount, 
+                paid: 0, 
+                remaining: amount, 
+                wallet, 
+                date: new Date().toISOString().split('T')[0], 
+                note 
+            };  
+
+            if(type === 'Taken') {  
+                db.loans.taken.push(loanObj);  
+                db.loanTransactions.push({ 
+                    id: Date.now() + Math.random(), 
+                    type: 'loan_taken', 
+                    date: loanObj.date, 
+                    amount, 
+                    person, 
+                    mode: wallet, 
+                    loanId 
+                });  
+                alert(`✅ Recorded: ${person} se ₹${amount} LIYE`);  
+            } else {  
+                db.loans.given.push(loanObj);  
+                db.loanTransactions.push({ 
+                    id: Date.now() + Math.random(), 
+                    type: 'loan_given', 
+                    date: loanObj.date, 
+                    amount, 
+                    person, 
+                    mode: wallet, 
+                    loanId 
+                });  
+                alert(`✅ Recorded: ${person} ko ₹${amount} DIYE`);  
+            }  
+
+            document.getElementById('lPerson').value = '';  
+            document.getElementById('lAmount').value = '';  
+            document.getElementById('lNote').value = '';  
+            saveDB();  
+            updateUI();  
+        }
+
+        function payBackLoan(id) {  
+            const loan = db.loans.taken.find(l => l.id === id);  
+            const amount = parseFloat(document.getElementById(`pay-${id}`).value) || 0;  
+            if(!loan) return;  
+            if(amount <= 0 || amount > loan.remaining) return alert(`Invalid! Remaining: ${loan.remaining}`);  
+            if(amount > getBalance(loan.wallet)) return alert('Balance nahi hai!');  
+
+            loan.paid += amount;  
+            loan.remaining -= amount;  
+            db.loanTransactions.push({ 
+                id: Date.now() + Math.random(), 
+                type: 'loan_repay', 
+                date: new Date().toISOString().split('T')[0], 
+                amount, 
+                person: loan.person, 
+                mode: loan.wallet, 
+                loanId: id 
+            });  
+            db.transactions.push({ 
+                id: Date.now() + Math.random(), 
+                type: 'expense', 
+                date: new Date().toISOString().split('T')[0], 
+                amount, 
+                label: `Loan Repay: ${loan.person}`, 
+                mode: loan.wallet, 
+                cat: 'Loan Repayment' 
+            });  
+
+            document.getElementById(`pay-${id}`).value = '';  
+            saveDB();  
+            updateUI();  
+            alert(loan.remaining === 0 ? '🎉 Loan repaid!' : `✅ Paid ₹${amount}`);  
+        }
+
+        function receiveBackLoan(id) {  
+            const loan = db.loans.given.find(l => l.id === id);  
+            const amount = parseFloat(document.getElementById(`rec-${id}`).value) || 0;  
+            if(!loan) return;  
+            if(amount <= 0 || amount > loan.remaining) return alert(`Invalid! Remaining: ${loan.remaining}`);  
+
+            loan.paid += amount;  
+            loan.remaining -= amount;  
+            db.loanTransactions.push({ 
+                id: Date.now() + Math.random(), 
+                type: 'loan_recover', 
+                date: new Date().toISOString().split('T')[0], 
+                amount, 
+                person: loan.person, 
+                mode: loan.wallet, 
+                loanId: id 
+            });  
+            db.transactions.push({ 
+                id: Date.now() + Math.random(), 
+                type: 'income', 
+                date: new Date().toISOString().split('T')[0], 
+                amount, 
+                label: `Loan Recovery: ${loan.person}`, 
+                mode: loan.wallet, 
+                cat: 'Loan Recovery' 
+            });  
+
+            document.getElementById(`rec-${id}`).value = '';  
+            saveDB();  
+            updateUI();  
+            alert(loan.remaining === 0 ? '🎉 Loan recovered!' : `✅ Received ₹${amount}`);  
+        }
+
+        function deleteLoan(id, type) {
+            if (!confirm('Delete?')) return;
+            if (type === 'taken') db.loans.taken = db.loans.taken.filter(l => l.id !== id);
+            else db.loans.given = db.loans.given.filter(l => l.id !== id);
+            db.loanTransactions = db.loanTransactions.filter(t => t.loanId !== id);
+            saveDB();
+            updateUI();
+        }
+
+        // Goals
+        function selectDuration(el, m) { 
+            selectedDuration = m; 
+            document.querySelectorAll('.duration-option').forEach(o => o.classList.remove('selected')); 
+            el.classList.add('selected'); 
+        }
+        
+        function addGoal() {
+            const name = document.getElementById('goalName').value.trim();
+            const target = parseFloat(document.getElementById('goalTarget').value) || 0;
+            const date = document.getElementById('goalDate').value;
+            if (!name || target <= 0 || !date) return alert('Sab fields fill karein!');
+            
+            const goal = { 
+                id: Date.now() + Math.random(), 
+                name, 
+                target, 
+                current: 0, 
+                remaining: target, 
+                duration: selectedDuration, 
+                monthlyContribution: target / selectedDuration, 
+                startDate: date, 
+                createdAt: new Date().toISOString(), 
+                history: [], 
+                completed: false 
+            };
+            if (!db.goals) db.goals = [];
+            db.goals.push(goal);
+            saveDB();
+            updateUI();
+            document.getElementById('goalName').value = '';
+            document.getElementById('goalTarget').value = '';
+            alert('✅ Goal created!');
+        }
+
+        function addToGoal(gid) {
+            const goal = db.goals.find(g => g.id === gid);
+            if (!goal || goal.completed) return;
+            const amount = parseFloat(document.getElementById(`gamt-${gid}`).value) || 0;
+            const src = document.getElementById(`gsrc-${gid}`).value;
+            if (amount <= 0) return;
+            if (amount > getBalance(src)) return alert('Balance nahi hai!');
+
+            db.transactions.push({ 
+                id: Date.now() + Math.random(), 
+                type: 'expense', 
+                date: new Date().toISOString().split('T')[0], 
+                amount, 
+                label: `Goal: ${goal.name}`, 
+                mode: src, 
+                cat: 'Goal Contribution' 
+            });
+            goal.current += amount;
+            goal.remaining = Math.max(0, goal.target - goal.current);
+            goal.history.push({ date: new Date().toISOString().split('T')[0], amount, source: src });
+            if (goal.current >= goal.target) { 
+                goal.completed = true; 
+                goal.completedAt = new Date().toISOString(); 
+                alert('🎉 Goal completed!'); 
+            }
+            saveDB();
+            updateUI();
+        }
+
+        function deleteGoal(id) { 
+            if(confirm('Delete?')) { 
+                db.goals = db.goals.filter(g => g.id !== id); 
+                saveDB(); 
+                updateUI(); 
+            } 
+        }
+
+        // Notes
+        function addNote() {
+            const date = document.getElementById('noteDate').value;
+            const text = document.getElementById('noteText').value.trim();
+            if(!date || !text) return alert('Date aur note zaroori!');
+            if(!db.notes) db.notes = [];
+            db.notes.push({ 
+                id: Date.now() + Math.random(), 
+                date, 
+                text, 
+                completed: false 
+            });
+            saveDB();
+            updateUI();
+            document.getElementById('noteText').value = '';
+        }
+        
+        function toggleNote(id) { 
+            const n = db.notes.find(n => n.id === id); 
+            if(n) { 
+                n.completed = !n.completed; 
+                saveDB(); 
+                updateUI(); 
+            } 
+        }
+        
+        function editNote(id) { 
+            const n = db.notes.find(n => n.id === id); 
+            if(!n) return; 
+            const t = prompt('Edit:', n.text); 
+            if(t !== null && t.trim() !== '') { 
+                n.text = t.trim(); 
+                saveDB(); 
+                updateUI(); 
+            } 
+        }
+        
+        function deleteNote(id) { 
+            if(confirm('Delete?')) { 
+                db.notes = db.notes.filter(n => n.id !== id); 
+                saveDB(); 
+                updateUI(); 
+            } 
+        }
+
+        function updateUI() {
+            // Balances
+            document.getElementById('dashCash').textContent = '₹' + getBalance('Cash').toFixed(2);  
+            document.getElementById('dashBank').textContent = '₹' + getBalance('Bank').toFixed(2);  
+            document.getElementById('dashDigital').textContent = '₹' + getBalance('Digital').toFixed(2);  
+            
+            // Loans
+            const dena = db.loans.taken.reduce((s, l) => s + l.remaining, 0);
+            const lena = db.loans.given.reduce((s, l) => s + l.remaining, 0);
+            document.getElementById('dashPayable').textContent = '₹' + dena.toFixed(2);  
+            document.getElementById('dashReceivable').textContent = '₹' + lena.toFixed(2);
+
+            // Goals
+            const comp = db.goals ? db.goals.filter(g => g.completed).length : 0;
+            document.getElementById('dashGoals').textContent = `${comp}/${db.goals ? db.goals.length : 0}`;
+
+            renderGoals();
+            renderLoans();
+            renderTransactions();
+            renderNotes();
+            generateActualReport();
+            generateCompleteReport();
+        }
+
+        function renderTransactions() {
+            const inc = db.transactions.filter(t => t.type === 'income');
+            const exp = db.transactions.filter(t => t.type === 'expense');
+
+            // Render Income
+            const incTbody = document.getElementById('incomeList');
+            if(inc.length === 0) {
+                incTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-muted);font-weight:600;">No income entries yet</td></tr>';
+            } else {
+                incTbody.innerHTML = inc.sort((a,b) => new Date(b.date) - new Date(a.date)).map(t => `
+                    <tr>
+                        <td>${t.date}</td>
+                        <td>${t.label}</td>
+                        <td>${t.mode}</td>
+                        <td style="color:var(--success);font-weight:800;">+₹${parseFloat(t.amount).toFixed(2)}</td>
+                        <td class="no-print">
+                            <button class="delete-btn" onclick="deleteTransaction(${t.id})" title="Delete">🗑️</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            // Render Expense
+            const expTbody = document.getElementById('expenseList');
+            if(exp.length === 0) {
+                expTbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted);font-weight:600;">No expense entries yet</td></tr>';
+            } else {
+                expTbody.innerHTML = exp.sort((a,b) => new Date(b.date) - new Date(a.date)).map(t => `
+                    <tr>
+                        <td>${t.date}</td>
+                        <td>${t.label}</td>
+                        <td>${t.cat}</td>
+                        <td>${t.mode}</td>
+                        <td style="color:var(--danger);font-weight:800;">-₹${parseFloat(t.amount).toFixed(2)}</td>
+                        <td class="no-print">
+                            <button class="delete-btn" onclick="deleteTransaction(${t.id})" title="Delete">🗑️</button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function renderGoals() {
+            const c = document.getElementById('goalsList');
+            if(!db.goals || db.goals.length === 0) { 
+                c.innerHTML = '<div class="card" style="text-align:center;padding:40px;color:var(--text-muted)"><h3>🎯 Koi goal nahi</h3></div>'; 
+                return; 
+            }
+            let h = '';
+            db.goals.forEach(g => {
+                const p = g.target > 0 ? Math.min(100, (g.current / g.target) * 100) : 0;
+                h += `<div class="goal-card ${g.completed ? 'completed' : ''}">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:15px;">
+                        <div><h3 style="font-size:20px;font-weight:700;">${g.name} ${g.completed ? '✅' : ''}</h3><div style="font-size:13px;color:var(--text-muted);">📅 ${formatDate(g.startDate)} • ${g.duration} Months</div></div>
+                        <div style="text-align:right;"><div style="font-size:24px;font-weight:800;color:${g.completed ? 'var(--success)' : 'var(--primary)'};">₹${g.current.toFixed(2)}</div><div style="font-size:14px;color:var(--text-muted);">/ ₹${g.target.toFixed(2)}</div></div>
+                    </div>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${p}%;background:${g.completed ? 'linear-gradient(90deg,var(--success),#34d399)' : ''}"></div></div>
+                    <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;"><span style="color:var(--primary);">${p.toFixed(1)}%</span><span style="color:var(--text-muted);">₹${g.remaining.toFixed(2)} baqi</span></div>
+                    ${!g.completed ? `<div style="background:var(--bg-elevated);padding:15px;border-radius:12px;margin-top:20px;border:2px dashed var(--border);"><div style="font-size:13px;font-weight:700;margin-bottom:10px;">💰 Add Money (Manual)</div><div style="display:flex;gap:10px;"><select id="gsrc-${g.id}" class="form-control" style="flex:1;"><option value="Cash">💵 Cash</option><option value="Bank">🏦 Bank</option><option value="Digital">📱 Digital</option></select><input type="number" id="gamt-${g.id}" class="form-control" placeholder="Amount" style="flex:1;"><button onclick="addToGoal(${g.id})" class="btn btn-success" style="padding:10px 20px;">➕</button></div><div style="margin-top:8px;font-size:11px;color:var(--warning);">⏰ Monthly: ₹${g.monthlyContribution.toFixed(2)}</div></div>` : ''}
+                    <button onclick="deleteGoal(${g.id})" class="btn btn-danger" style="width:100%;margin-top:15px;font-size:12px;">🗑️ Delete</button>
+                </div>`;
+            });
+            c.innerHTML = h;
+        }
+
+        function renderLoans() {
+            const t = document.getElementById('takenLoansList');
+            const activeT = db.loans.taken.filter(l => l.remaining > 0);
+            t.innerHTML = activeT.length === 0 ? '<p style="color:var(--text-muted);text-align:center;padding:20px;">Koi loan nahi liya</p>' : activeT.map(l => `
+                <div style="background:var(--bg-elevated);padding:20px;border-radius:12px;margin-bottom:15px;border-left:4px solid var(--danger);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>${l.person}</strong><span style="color:var(--danger);font-weight:800;">₹${l.remaining.toFixed(2)}</span></div>
+                    ${l.note ? `<p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">📝 ${l.note}</p>` : ''}
+                    <div style="display:flex;gap:10px;"><input type="number" id="pay-${l.id}" placeholder="Amount" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);"><button onclick="payBackLoan(${l.id})" class="btn btn-danger" style="padding:10px 20px;">Pay</button><button onclick="deleteLoan(${l.id},'taken')" class="btn btn-secondary" style="padding:10px 15px;">🗑️</button></div>
+                </div>`).join('');
+
+            const g = document.getElementById('givenLoansList');
+            const activeG = db.loans.given.filter(l => l.remaining > 0);
+            g.innerHTML = activeG.length === 0 ? '<p style="color:var(--text-muted);text-align:center;padding:20px;">Kisi ko loan nahi diya</p>' : activeG.map(l => `
+                <div style="background:var(--bg-elevated);padding:20px;border-radius:12px;margin-bottom:15px;border-left:4px solid var(--success);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>${l.person}</strong><span style="color:var(--success);font-weight:800;">₹${l.remaining.toFixed(2)}</span></div>
+                    ${l.note ? `<p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">📝 ${l.note}</p>` : ''}
+                    <div style="display:flex;gap:10px;"><input type="number" id="rec-${l.id}" placeholder="Amount" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-surface);color:var(--text-primary);"><button onclick="receiveBackLoan(${l.id})" class="btn btn-success" style="padding:10px 20px;">Receive</button><button onclick="deleteLoan(${l.id},'given')" class="btn btn-secondary" style="padding:10px 15px;">🗑️</button></div>
+                </div>`).join('');
+        }
+
+        function renderNotes() {
+            const c = document.getElementById('notesList');
+            if(!db.notes || db.notes.length === 0) { 
+                c.innerHTML = '<div class="empty-notes">📝 Koi note nahi</div>'; 
+                return; 
+            }
+            c.innerHTML = db.notes.sort((a,b) => { 
+                if(a.completed !== b.completed) return a.completed ? 1 : -1; 
+                return new Date(b.date) - new Date(a.date); 
+            }).map(n => `
+                <div class="note-card ${n.completed ? 'completed' : ''}">
+                    <input type="checkbox" class="note-checkbox" ${n.completed ? 'checked' : ''} onchange="toggleNote(${n.id})">
+                    <div class="note-date">📅 ${formatDate(n.date)}</div>
+                    <div class="note-text">${escapeHtml(n.text)}</div>
+                    <div class="note-actions">
+                        <button class="btn-small btn-edit" onclick="editNote(${n.id})">✏️ Edit</button>
+                        <button class="btn-small btn-check" onclick="toggleNote(${n.id})">${n.completed ? '↩️ Undo' : '✅ Done'}</button>
+                        <button class="btn-small btn-delete" onclick="deleteNote(${n.id})">🗑️ Delete</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function generateActualReport() {
+            const month = document.getElementById('actualMonth').value;
+            let ti = 0, te = 0;
+            db.transactions.forEach(t => {
+                if(t.type === 'income') ti += t.amount;
+                else if(t.type === 'expense') te += t.amount;
+            });
+            document.getElementById('actualStats').innerHTML = `
+                <div class="stat-card"><div class="stat-label">Total Income</div><div class="stat-value" style="color:var(--success);">₹${ti.toFixed(2)}</div></div>
+                <div class="stat-card"><div class="stat-label">Total Expense</div><div class="stat-value" style="color:var(--danger);">₹${te.toFixed(2)}</div></div>
+                <div class="stat-card"><div class="stat-label">Net</div><div class="stat-value" style="color:${(ti-te) >= 0 ? 'var(--success)' : 'var(--danger)'};">₹${(ti-te).toFixed(2)}</div></div>`;
+            
+            let mi = 0, me = 0;
+            db.transactions.forEach(t => { 
+                if(t.date.startsWith(month)) { 
+                    if(t.type === 'income') mi += t.amount; 
+                    else if(t.type === 'expense') me += t.amount; 
+                } 
+            });
+            document.getElementById('actualMonthlyReport').innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-label">Monthly Income</div><div class="stat-value" style="color:var(--success);">₹${mi.toFixed(2)}</div></div>
+                    <div class="stat-card"><div class="stat-label">Monthly Expense</div><div class="stat-value" style="color:var(--danger);">₹${me.toFixed(2)}</div></div>
+                    <div class="stat-card"><div class="stat-label">Monthly Savings</div><div class="stat-value">₹${(mi-me).toFixed(2)}</div></div>
+                </div>`;
+        }
+
+        function generateCompleteReport() {
+            let ti = 0, te = 0, lt = 0, lg = 0;
+            db.transactions.forEach(t => { 
+                if(t.type === 'income') ti += t.amount; 
+                else if(t.type === 'expense') te += t.amount; 
+            });
+            db.loanTransactions.forEach(t => { 
+                if(t.type === 'loan_taken') lt += t.amount; 
+                else if(t.type === 'loan_given') lg += t.amount; 
+            });
+            const net = ti - te;
+            const dp = db.loans.taken.reduce((s,l) => s + l.remaining, 0);
+            const lr = db.loans.given.reduce((s,l) => s + l.remaining, 0);
+            
+            document.getElementById('completeStats').innerHTML = `
+                <div class="stat-card"><div class="stat-label">Total Income</div><div class="stat-value" style="color:var(--success);">₹${ti.toFixed(2)}</div></div>
+                <div class="stat-card"><div class="stat-label">Total Expense</div><div class="stat-value" style="color:var(--danger);">₹${te.toFixed(2)}</div></div>
+                <div class="stat-card"><div class="stat-label">Loan Taken</div><div class="stat-value">₹${lt.toFixed(2)}</div></div>
+                <div class="stat-card"><div class="stat-label">Loan Given</div><div class="stat-value">₹${lg.toFixed(2)}</div></div>
+                <div class="stat-card"><div class="stat-label">Dena Hai</div><div class="stat-value" style="color:var(--danger);">₹${dp.toFixed(2)}</div></div>
+                <div class="stat-card"><div class="stat-label">Lena Hai</div><div class="stat-value" style="color:var(--success);">₹${lr.toFixed(2)}</div></div>`;
+
+            const month = document.getElementById('completeMonth').value;
+            let mti = 0, mte = 0, mlt = 0, mlg = 0;
+            db.transactions.forEach(t => { 
+                if(t.date.startsWith(month)) { 
+                    if(t.type === 'income') mti += t.amount; 
+                    else if(t.type === 'expense') mte += t.amount; 
+                } 
+            });
+            db.loanTransactions.forEach(t => { 
+                if(t.date.startsWith(month)) { 
+                    if(t.type === 'loan_taken') mlt += t.amount; 
+                    else if(t.type === 'loan_given') mlg += t.amount; 
+                } 
+            });
+            
+            document.getElementById('completeMonthlyReport').innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-label">Income</div><div class="stat-value" style="color:var(--success);">₹${mti.toFixed(2)}</div></div>
+                    <div class="stat-card"><div class="stat-label">Expense</div><div class="stat-value" style="color:var(--danger);">₹${mte.toFixed(2)}</div></div>
+                    <div class="stat-card"><div class="stat-label">Loan Taken</div><div class="stat-value">₹${mlt.toFixed(2)}</div></div>
+                    <div class="stat-card"><div class="stat-label">Loan Given</div><div class="stat-value">₹${mlg.toFixed(2)}</div></div>
+                </div>`;
+        }
+        
+        function changePassword() {
+            const cp = document.getElementById('currentPass').value;
+            const np = document.getElementById('newPass').value;
+            const cnp = document.getElementById('confirmPass').value;
+            if(cp !== currentPassword) return alert('Galat password!');
+            if(np.length < 4) return alert('4 characters minimum!');
+            if(np !== cnp) return alert('Match nahi ho raha!');
+            currentPassword = np;
+            db.settings.password = np;
+            saveDB();
+            alert('✅ Changed!');
+        }
+
+        function exportData() {
+            const dataStr = JSON.stringify(db, null, 2);
+            const blob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Backup_${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            alert('✅ Backup done!');
+        }
+
+        function importData(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const imp = JSON.parse(ev.target.result);
+                    if(imp.transactions && confirm('Replace current data with backup?')) {
+                        db = imp;
+                        if(db.settings && db.settings.password) currentPassword = db.settings.password;
+                        saveDB();
+                        updateUI();
+                        alert('✅ Data restored!');
+                    } else {
+                        alert('❌ Invalid backup file!');
+                    }
+                } catch(err) { 
+                    alert('❌ Error reading file!'); 
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function clearAllData() {
+            if(!confirm('⚠️ SAB DATA DELETE HO JAYEGA!\n\nKya aap sure hain?')) return;
+            if(!confirm('Pakka? Yeh wapas nahi aayega!')) return;
+            
+            db = { 
+                transactions: [], 
+                loanTransactions: [], 
+                loans: {taken: [], given: []}, 
+                goals: [], 
+                notes: [], 
+                settings: {password: currentPassword} 
+            };
+            saveDB();
+            updateUI();
+            alert('🗑️ Saaf ho gaya!');
+        }
+
+        function resetData() {
+            if(!confirm('Factory Reset?')) return;
+            localStorage.removeItem(DB_KEY);
+            location.reload();
+        }
+
+        function saveDB() { 
+            localStorage.setItem(DB_KEY, JSON.stringify(db)); 
+        }
+        
+        function formatDate(d) { 
+            return new Date(d).toLocaleDateString('en-IN', {day: '2-digit', month: 'short', year: 'numeric'}); 
+        }
+        
+        function escapeHtml(t) { 
+            const div = document.createElement('div'); 
+            div.textContent = t; 
+            return div.innerHTML; 
+        }
+
+        // Enter key support for login
+        document.addEventListener('DOMContentLoaded', () => {
+            const passInput = document.getElementById('passInput');
+            if(passInput) {
+                passInput.addEventListener('keypress', (e) => { 
+                    if(e.key === 'Enter') verifyPassword(); 
+                });
+            }
+        });
+
+        document.body.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    </script>
+</body>
+</html>
